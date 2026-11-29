@@ -17,7 +17,7 @@ Mono does not change the conversation timeline, model lists, or provider setting
 ## Install
 
 ```bash
-paseo plugin add npm:@koinzhang/paseo-plugin-mono@0.4.0
+paseo plugin add npm:@koinzhang/paseo-plugin-mono@0.5.0
 ```
 
 Then pick **Mono Dark** or **Mono Light** in Settings → Appearance.
