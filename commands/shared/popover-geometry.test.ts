@@ -1,16 +1,21 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { pillRectFromIcon, placePopover, visibleHeight } from "./popover-geometry.ts";
+import { anchorRectFromIcon, placePopover, visibleHeight } from "./popover-geometry.ts";
 
 const window = { width: 1200, height: 800 };
 
-test("pillRectFromIcon expands the icon to the composer pill box", () => {
-  assert.deepEqual(pillRectFromIcon({ x: 113, y: 700, width: 14, height: 14 }), {
+test("anchorRectFromIcon expands the icon to the composer pill box outside web", () => {
+  assert.deepEqual(anchorRectFromIcon({ x: 113, y: 700, width: 14, height: 14 }, false), {
     x: 100,
     y: 691,
     width: 40,
     height: 32,
   });
+});
+
+test("anchorRectFromIcon keeps the measured icon box on web", () => {
+  const icon = { x: 113, y: 690, width: 14, height: 16 };
+  assert.deepEqual(anchorRectFromIcon(icon, true), icon);
 });
 
 test("opens above the trigger, start-aligned, with the offset", () => {

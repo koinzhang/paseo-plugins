@@ -19,8 +19,9 @@ const EDGE_PADDING = 8;
 const PILL_INSET_X = 13;
 const PILL_HEIGHT = 32;
 
-/** The pill's box, derived from its centred icon since only the icon is plugin-owned. */
-export function pillRectFromIcon(icon: Rect): Rect {
+/** Web uses the measured anchor directly; other platforms retain the inferred pill box. */
+export function anchorRectFromIcon(icon: Rect, isWeb: boolean): Rect {
+  if (isWeb) return icon;
   return {
     x: icon.x - PILL_INSET_X,
     y: icon.y + icon.height / 2 - PILL_HEIGHT / 2,

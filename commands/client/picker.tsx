@@ -19,7 +19,7 @@ import {
 } from "react-native";
 import type { Plan } from "../shared/commands.ts";
 import {
-  pillRectFromIcon,
+  anchorRectFromIcon,
   placePopover,
   visibleHeight,
   type Rect,
@@ -140,7 +140,9 @@ function PickerPopover({
     const statusBar = Platform.OS === "android" ? (StatusBar.currentHeight ?? 0) : 0;
     let cancelled = false;
     anchor.current?.measureInWindow((x, y, width, height) => {
-      if (!cancelled) setTrigger(pillRectFromIcon({ x, y: y + statusBar, width, height }));
+      if (!cancelled) {
+        setTrigger(anchorRectFromIcon({ x, y: y + statusBar, width, height }, Platform.OS === "web"));
+      }
     });
     return () => {
       cancelled = true;
