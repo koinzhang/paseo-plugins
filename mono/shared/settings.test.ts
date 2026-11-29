@@ -1,21 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import {
-  DEFAULT_MONO_SETTINGS,
-  MODEL_VISIBILITY_SETTINGS,
-  MONO_SETTINGS,
-  sameMonoSettings,
-} from "./settings.ts";
-
-test("no models are hidden by default", () => {
-  assert.deepEqual(MODEL_VISIBILITY_SETTINGS.schema.parse({}), { hidden: [] });
-});
+import { DEFAULT_MONO_SETTINGS, MONO_SETTINGS, sameMonoSettings } from "./settings.ts";
 
 test("every tweak is enabled by default", () => {
   assert.deepEqual(DEFAULT_MONO_SETTINGS, {
     compactSidebarNav: true,
     minimalChrome: true,
-    hideThinking: true,
     hideDictation: true,
     hideVoiceMode: true,
     enhancedFileAttachments: true,
@@ -24,10 +14,9 @@ test("every tweak is enabled by default", () => {
 });
 
 test("each setting is stored independently", () => {
-  assert.deepEqual(MONO_SETTINGS.schema.parse({ hideThinking: false, hideDictation: false, enhancedFileAttachments: false }), {
+  assert.deepEqual(MONO_SETTINGS.schema.parse({ hideDictation: false, enhancedFileAttachments: false }), {
     compactSidebarNav: true,
     minimalChrome: true,
-    hideThinking: false,
     hideDictation: false,
     hideVoiceMode: true,
     enhancedFileAttachments: false,

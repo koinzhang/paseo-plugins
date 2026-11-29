@@ -20,10 +20,10 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test shared/*.test.ts",
-    "test:browser": "node tests/model-visibility-browser.mjs"
+    "test:browser": "node tests/layout-browser.mjs"
   },
   "devDependencies": {
-    "@getpaseo/plugin": "0.15.1",
+    "@getpaseo/plugin": "0.18.1",
     "@types/node": "^24.13.5",
     "@types/react": "~19.2.0",
     "react": "19.1.0",

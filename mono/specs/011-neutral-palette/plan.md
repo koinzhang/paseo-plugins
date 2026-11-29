@@ -2,6 +2,8 @@
 
 Paseo `addTheme` 接收 8 色基础调色板：`background`、`foreground`、`raised`、`control`、`border`、`accent`、`mutedForeground`、`ring`。宿主映射为 `surface0`～`surface4`、文字和交互 token，并按 Light / Dark 派生状态色。
 
+021 起使用 SDK 0.18 的可选 `sidebar`、`sidebarHover`、`sidebarSelected`、`surface3`、`surface4`、`foregroundExtraMuted`，保持全部颜色为中性灰。
+
 | 宿主输入 | Light | Dark | 角色 |
 | --- | --- | --- | --- |
 | background | `#FFFFFF` | `#0A0A0A` | 页面背景 |

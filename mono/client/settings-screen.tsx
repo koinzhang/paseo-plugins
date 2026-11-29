@@ -27,7 +27,6 @@ function DisplayControls({ settings }: { settings: ReadySettings }) {
     (value: boolean) => change("minimalChrome", value),
     [change],
   );
-  const changeHideThinking = useCallback((value: boolean) => change("hideThinking", value), [change]);
   const changeHideDictation = useCallback(
     (value: boolean) => change("hideDictation", value),
     [change],
@@ -61,13 +60,6 @@ function DisplayControls({ settings }: { settings: ReadySettings }) {
             value={settings.values.minimalChrome}
             disabled={settings.saving}
             onValueChange={changeMinimalChrome}
-          />
-          <SettingsSwitch
-            label="Hide Thinking in timeline"
-            hint="Remove agent reasoning rows from the timeline. All platforms."
-            value={settings.values.hideThinking}
-            disabled={settings.saving}
-            onValueChange={changeHideThinking}
           />
         </SettingsCard>
       </SettingsSection>

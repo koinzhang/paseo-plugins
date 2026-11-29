@@ -23,6 +23,11 @@
   - 侧栏：`reconcile` 在 `compactSidebarNav` 关闭时只保留主题标记，不标记导航分组
   - 语音按钮：独立 `<style>`，只包含开启隐藏的选择器；不再依赖 Mono 主题（见 009）
 
+## 后续修订
+
+- 021 起删除 Hide Thinking 设置及 timeline transformer；Layout 仅保留 Compact sidebar navigation 与 Hide dividers and borders。
+- 021 后续修正：服务端设置句柄只用于服务端逻辑；Web 效果在客户端 `contribute()` 通过 settings RPC 首读，避免服务端内存无法跨进程导致重载后回到默认值。
+
 ## 非目标
 
 - 不做跨客户端实时同步：其他客户端修改后，本客户端需打开设置页或重载插件才生效

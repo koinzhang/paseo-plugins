@@ -5,6 +5,21 @@ All notable changes to `@koinzhang/paseo-plugin-mono` are documented in this fil
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Require Paseo 0.18.1 and use its SDK, including the sidebar, state, surface, and tertiary-text theme colors available since 0.16.
+
+### Fixed
+
+- Restore the client-side settings read so saved layout choices remain effective after plugin reload without opening the settings screen.
+
+### Removed
+
+- Remove all timeline transformations and the Hide Thinking setting.
+- Remove model visibility switches, model filtering, provider count rewriting, and their settings and RPC.
+
 ## [0.4.0] - 2026-11-05
 
 Requires Paseo **>= 0.15.0**.

@@ -138,7 +138,7 @@ git restore <file> / git reset --hard <c>  # 恢复
 
 ## 约束
 
-- **插件 SDK 版本**：五个插件的 `@getpaseo/plugin` 与 `requirements.paseo` 跟随已安装运行时（当前 0.15.x）；升级前先读 `public-docs/plugins/migration.md` 与 `hooks.md`，deprecated API（`addSurface` / `addSidebarItem` / `openSurface` / `server.on` / `server.before` / `client/react-native` / 面板 `context` 与 `agentId`）不再使用
+- **插件 SDK 版本**：五个插件的 `@getpaseo/plugin` 与 `requirements.paseo` 跟随已安装运行时（当前 0.18.x；mono 已升至 0.18.1，其余插件升级时分别核对）；升级前先读 `public-docs/plugins/migration.md` 与 `hooks.md`，deprecated API（`addSurface` / `addSidebarItem` / `openSurface` / `server.on` / `server.before` / `client/react-native` / 面板 `context` 与 `agentId`）不再使用
 - **产品名（用户可见）**：Activity
 - **插件 ID**：`activity`（与 checkout 目录名一致）
 - **架构**：三层 Global / Workspace / Agent — 见 [`activity/docs/architecture.md`](./activity/docs/architecture.md)

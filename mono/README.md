@@ -2,7 +2,7 @@
 
 Neutral gray themes for Paseo: **Mono Dark** and **Mono Light**. Backgrounds, surfaces, borders, and text use distinct gray levels; accent, selection, and focus use the foreground color. Paseo retains semantic status colors for success, warning, and danger.
 
-Requires Paseo >= 0.15.0.
+Requires Paseo >= 0.18.1.
 
 The layout tweaks below are independent of the theme: they work with any theme, and you can use the Mono themes without them.
 
@@ -10,11 +10,9 @@ On desktop and web, Mono condenses the top sidebar navigation — **New workspac
 
 On desktop and web, file attachments in the composer show a file-type mark and filename, sized to match the composer's input text. Hover or click a workspace file attachment to see its path; long paths keep their first directory and filename, and the full path remains available in the hover tooltip.
 
-On every platform, Mono also hides agent **Thinking** rows from the timeline (via an official timeline transformer). Tool calls and messages are unchanged.
+Each tweak is on by default and can be toggled in **Settings → Plugins → mono → Settings**: compact sidebar navigation, hide dividers and borders, optimize Composer file attachments, hide the empty context meter, hide the dictation button, and hide the voice mode button. Settings are shared by every client of the same host.
 
-Each tweak is on by default and can be toggled in **Settings → Plugins → mono → Settings**: compact sidebar navigation, hide dividers and borders, hide Thinking, optimize Composer file attachments, hide the empty context meter, hide the dictation button, and hide the voice mode button. Settings are shared by every client of the same host.
-
-On desktop and web (any theme), each model in **Settings → Providers → _provider_** gets a switch. Turning it off hides that model from the composer model picker and the new-agent model list; turn it back on to restore it. Provider rows in the picker count only visible models. The currently selected model and agent profiles are unaffected.
+Mono does not change the conversation timeline, model lists, or provider settings.
 
 ## Install
 
@@ -38,4 +36,4 @@ paseo plugin install "$PWD"
 paseo plugin reload mono
 ```
 
-Palettes live in `shared/palette.ts`; Paseo expands each 8-color palette into the full token set. The disposable Web DOM adapters live in `client/web.ts` and `client/model-visibility-web.ts` and use Paseo's semantic test IDs rather than visible labels. Specs are in [`specs/`](./specs/).
+Palettes live in `shared/palette.ts`; Paseo expands each palette into the full token set. The disposable Web DOM adapter lives in `client/web.ts` and uses Paseo's semantic test IDs rather than visible labels. Specs are in [`specs/`](./specs/).
