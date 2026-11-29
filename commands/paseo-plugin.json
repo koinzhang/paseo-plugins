@@ -1,6 +1,6 @@
 {
   "id": "commands",
-  "description": "Slash commands for the current agent: /model, /effort, /profile, /mode, /feature, /rename, /cancel, /resend",
+  "description": "Slash commands for the current agent: /model, /effort, /profile, /mode, /feature, /rename, /cancel, /resend, /agent",
   "requirements": {
     "paseo": ">=0.16.0"
   }

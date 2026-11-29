@@ -25,13 +25,12 @@ import {
   type Rect,
   type Size,
 } from "../shared/popover-geometry.ts";
-import type { AgentControl } from "../shared/rpc.ts";
 import { MenuList, type PickerLeaf } from "./menu-list.tsx";
 import { openPickerPopover } from "./popover-lifecycle.ts";
 
 type PickerPlan = Extract<Plan, { kind: "picker" }>;
-/** Applies a control and resolves to a message to show, if any. */
-export type RunControl = (control: AgentControl, note?: string) => Promise<string | null>;
+/** Applies a picker choice and resolves to a message to show, if any. */
+export type RunPicker = (entry: PickerLeaf) => Promise<string | null>;
 
 export interface PickerTarget {
   workspaceId: string;
@@ -40,7 +39,7 @@ export interface PickerTarget {
 
 interface PickerState {
   plan: PickerPlan;
-  run: RunControl;
+  run: RunPicker;
   open: boolean;
   close(): void;
 }
@@ -103,10 +102,9 @@ function surfaceStyle(theme: PluginTheme) {
 function useChoose(state: PickerState) {
   const toast = useToast();
   return (entry: PickerLeaf) => {
-    if (!entry.control) return;
-    const { control, note } = entry;
+    if (entry.disabled) return;
     state.close();
-    state.run(control, note).then(
+    state.run(entry).then(
       (message) => {
         if (message) toast.show(message, { variant: "warning" });
       },
@@ -306,7 +304,7 @@ export function createPickerHost(client: PluginClientContext) {
     setState(agentId, null);
   }
 
-  function show(target: PickerTarget, plan: PickerPlan, run: RunControl) {
+  function show(target: PickerTarget, plan: PickerPlan, run: RunPicker) {
     const { agentId } = target;
     setState(agentId, { plan, run, open: true, close: () => remove(agentId) });
     const button: PluginButton = {

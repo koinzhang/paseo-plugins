@@ -9,10 +9,12 @@ import {
   planRename,
   type Plan,
 } from "../shared/commands.ts";
+import { agentPromptText, listAgentOptions, planAgent } from "../shared/agent-command.ts";
 import { agentControl } from "../shared/rpc.ts";
 import { composeResendPrompt, latestUserPrompt } from "../shared/resend.ts";
+import { loadAgentOptions } from "./agent-picker.ts";
 import { loadAgentState, loadProfiles } from "./agent-state.ts";
-import type { PickerHost, RunControl } from "./picker.tsx";
+import type { PickerHost, RunPicker } from "./picker.tsx";
 import { runtimeControlNotice } from "./runtime-notice.ts";
 import { getDisabledCommands, subscribeDisabledCommands } from "./settings-store.ts";
 
@@ -37,6 +39,7 @@ type CommandSpec = CommandMetadata &
   (
     | { plan(context: Context): Promise<Plan>; execute?: never }
     | { execute(context: Context): Promise<void>; plan?: never }
+    | { agentPicker: true; plan?: never; execute?: never }
   );
 
 async function renameCurrent(ctx: Context): Promise<void> {
@@ -72,6 +75,16 @@ async function resendLastPrompt(ctx: Context): Promise<void> {
     });
   }
 }
+
+const AGENT_COMMAND: CommandSpec = {
+  name: "agent",
+  description: "Insert another workspace agent's paseo agent id",
+  details:
+    "Pick another visible agent in this workspace, or pass its title or ID. The ID is inserted into the current prompt without sending it.",
+  argumentHint: "[agent]",
+  section: "prompt",
+  agentPicker: true,
+};
 
 export const COMMANDS: readonly CommandSpec[] = [
   {
@@ -155,18 +168,23 @@ export const COMMANDS: readonly CommandSpec[] = [
     section: "prompt",
     execute: resendLastPrompt,
   },
+  AGENT_COMMAND,
 ];
 
-function controlRunner(ctx: Context): RunControl {
-  return async (control, note) => {
+function controlRunner(ctx: Context): RunPicker {
+  return async (entry) => {
+    const { control, note } = entry;
+    if (!control) throw new Error("This option is unavailable.");
     const { notice } = await ctx.rpc(agentControl, control);
     const warning = notice && notice.type !== "info" ? notice.message : null;
     return [note, warning].filter(Boolean).join("\n") || null;
   };
 }
 
-function runtimeRunner(ctx: Context): RunControl {
-  return async (control, note) => {
+function runtimeRunner(ctx: Context): RunPicker {
+  return async (entry) => {
+    const { control, note } = entry;
+    if (!control) throw new Error("This option is unavailable.");
     if (control.op !== "model" && control.op !== "thinking" && control.op !== "mode") {
       throw new Error("This command must use the agent control RPC.");
     }
@@ -180,6 +198,38 @@ function runtimeRunner(ctx: Context): RunControl {
   };
 }
 
+async function insertAgentId(
+  client: PluginClientContext,
+  agentId: string,
+  targetAgentId: string,
+): Promise<void> {
+  const [composer] = client.composers({ agentId });
+  if (!composer) throw new Error("The agent's composer is unavailable.");
+  composer.insertText(agentPromptText(targetAgentId));
+  await composer.focus();
+}
+
+async function executeAgentCommand(
+  ctx: Context,
+  client: PluginClientContext,
+  pickers: PickerHost,
+): Promise<void> {
+  const options = listAgentOptions(await loadAgentOptions(ctx.paseo), {
+    workspaceId: ctx.workspace.id,
+    currentAgentId: ctx.agent.id,
+  });
+  const result = planAgent(ctx.args, options);
+  if (result.kind === "insert") {
+    await insertAgentId(client, ctx.agent.id, result.agentId);
+    return;
+  }
+  pickers.show({ workspaceId: ctx.workspace.id, agentId: ctx.agent.id }, result.plan, async (entry) => {
+    if (!entry.agentId) throw new Error("This option is unavailable.");
+    await insertAgentId(client, ctx.agent.id, entry.agentId);
+    return null;
+  });
+}
+
 function addCommand(client: PluginClientContext, pickers: PickerHost, command: CommandSpec) {
   return client.addSlashCommand({
     name: command.name,
@@ -187,6 +237,10 @@ function addCommand(client: PluginClientContext, pickers: PickerHost, command: C
     argumentHint: command.argumentHint,
     context: "agent",
     async onSubmit(ctx) {
+      if ("agentPicker" in command) {
+        await executeAgentCommand({ ...ctx, args: ctx.args }, client, pickers);
+        return;
+      }
       if (command.execute) {
         await command.execute(ctx);
         return;
@@ -199,7 +253,7 @@ function addCommand(client: PluginClientContext, pickers: PickerHost, command: C
         pickers.show({ workspaceId: ctx.agent.workspaceId, agentId: ctx.agent.id }, plan, run);
         return;
       }
-      const message = await run(plan.control, plan.note);
+      const message = await run({ id: plan.control.op, title: "", control: plan.control, note: plan.note });
       if (message) throw new Error(message);
     },
   });

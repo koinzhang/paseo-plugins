@@ -56,6 +56,8 @@ export type PickerEntry =
       title: string;
       current?: boolean;
       disabled?: boolean;
+      subtitle?: string;
+      agentId?: string;
       control?: AgentControl;
       note?: string;
     }

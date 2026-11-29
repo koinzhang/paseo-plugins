@@ -48,6 +48,11 @@ function createStyles(theme: PluginTheme, compact: boolean) {
       color: colors.foreground,
       fontWeight: "400" as const,
     },
+    subtitle: {
+      fontSize: 11,
+      lineHeight: LINE_HEIGHT,
+      color: colors.foregroundMuted,
+    },
     trailing: {
       marginLeft: "auto" as const,
       alignItems: "center" as const,
@@ -89,10 +94,7 @@ export function MenuList({
     }
     return rows;
   }, [items]);
-  const enabled = useMemo(
-    () => leaves.filter(({ entry }) => entry.disabled !== true && entry.control),
-    [leaves],
-  );
+  const enabled = useMemo(() => leaves.filter(({ entry }) => entry.disabled !== true), [leaves]);
 
   useEffect(() => {
     if (!autoFocus) return undefined;
@@ -135,7 +137,7 @@ export function MenuList({
   }
 
   function renderRow(key: string, entry: PickerLeaf) {
-    const disabled = entry.disabled === true || !entry.control;
+    const disabled = entry.disabled === true;
     return (
       <Pressable
         key={key}
@@ -163,6 +165,11 @@ export function MenuList({
           <Text numberOfLines={1} style={styles.text}>
             {entry.title}
           </Text>
+          {entry.subtitle ? (
+            <Text numberOfLines={1} style={styles.subtitle}>
+              {entry.subtitle}
+            </Text>
+          ) : null}
         </View>
         {entry.current ? (
           <View style={styles.trailing}>

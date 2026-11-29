@@ -9,5 +9,6 @@
 | 005 | [`005-composer-runtime-controls`](./005-composer-runtime-controls/) | `/model` `/effort` `/mode` 改用公开 Composer 设置 API | 开发中 |
 | 007 | [`007-picker-escape`](./007-picker-escape/) | 桌面 picker 的 Escape 只关闭菜单，不触发全局 agent interrupt | 开发中 |
 | 006 | [`006-profile-options-compatibility`](./006-profile-options-compatibility/) | `/profile` 优先读取新版 `options`，保留旧 `featureValues` 与现有 server RPC 兼容 | 已实现，类型检查与完整测试通过 |
+| 009 | [`009-agent-id-command`](./009-agent-id-command/) | `/agent` 选择同 workspace agent 并插入 paseo agent id | 已实现，类型检查、81 项测试与真实浏览器验收通过 |
 
 规则同仓库根 `AGENTS.md`：先改 spec / plan 再改代码；每完成一个 task 在 `tasks.md` 勾选并写验证方式；新功能点新开编号目录。
