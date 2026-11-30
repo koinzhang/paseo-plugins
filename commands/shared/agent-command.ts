@@ -24,7 +24,7 @@ export type AgentCommandPlan =
   | { kind: "insert"; agentId: string };
 
 export function agentPromptText(agentId: string): string {
-  return `paseo agent id: ${agentId}`;
+  return `paseo agent id: ${agentId} `;
 }
 
 export function listAgentOptions(
@@ -37,7 +37,6 @@ export function listAgentOptions(
         agent.workspaceId === input.workspaceId &&
         agent.id !== input.currentAgentId &&
         !agent.archivedAt &&
-        agent.status !== "closed" &&
         agent.background !== true &&
         agent.internal !== true,
     )

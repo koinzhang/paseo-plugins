@@ -21,9 +21,11 @@ const agents: AgentDirectoryOption[] = [
 const options = listAgentOptions(agents, { workspaceId: "workspace", currentAgentId: "current" });
 
 test("agent options keep only other visible agents in the current workspace", () => {
-  assert.deepEqual(options.map((option) => option.id), ["reviewer", "untitled"]);
-  assert.equal(options[0]?.title, "Reviewer");
-  assert.equal(options[0]?.subtitle, "claude · running · reviewer");
+  assert.deepEqual(options.map((option) => option.id), ["closed", "reviewer", "untitled"]);
+  assert.equal(options[0]?.title, "Closed");
+  assert.equal(options[0]?.subtitle, "codex · closed · closed");
+  assert.equal(options[1]?.title, "Reviewer");
+  assert.equal(options[1]?.subtitle, "claude · running · reviewer");
 });
 
 test("agent picker includes the exact prompt insertion target", () => {
@@ -31,8 +33,8 @@ test("agent picker includes the exact prompt insertion target", () => {
   assert.equal(result.kind, "picker");
   if (result.kind !== "picker") return;
   assert.equal(result.plan.title, "Agents");
-  assert.deepEqual(result.plan.items.map((item) => item.id), ["reviewer", "untitled"]);
-  assert.equal(agentPromptText("reviewer"), "paseo agent id: reviewer");
+  assert.deepEqual(result.plan.items.map((item) => item.id), ["closed", "reviewer", "untitled"]);
+  assert.equal(agentPromptText("reviewer"), "paseo agent id: reviewer ");
 });
 
 test("agent picker has a disabled empty state", () => {
@@ -47,6 +49,7 @@ test("agent picker has a disabled empty state", () => {
 test("agent argument matches by ID or title and rejects ambiguity", () => {
   assert.deepEqual(planAgent("Reviewer", options), { kind: "insert", agentId: "reviewer" });
   assert.deepEqual(planAgent("untitled", options), { kind: "insert", agentId: "untitled" });
+  assert.deepEqual(planAgent("closed", options), { kind: "insert", agentId: "closed" });
   assert.throws(
     () => planAgent("review", [...options, { id: "review-2", label: "Review two", title: "Review two", subtitle: "codex · idle · review-2" }]),
     /Ambiguous agent/,

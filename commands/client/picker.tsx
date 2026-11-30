@@ -226,9 +226,9 @@ function PickerPopover({
             onLayout={(event) => {
               const { width, height } = event.nativeEvent.layout;
               setContent((current) =>
-                current && current.width === width && current.height === height
+                current && current.height === height
                   ? current
-                  : { width, height },
+                  : { width: current?.width ?? width, height },
               );
             }}
           >

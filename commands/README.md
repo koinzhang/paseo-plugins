@@ -12,7 +12,7 @@ Commands:
 - `/rename [-t|-w] <title>` — rename the current tab, or the workspace with `-w`
 - `/cancel` — cancel the running turn
 - `/resend [text]` — resend the latest non-empty user prompt, appending any text on a new line
-- `/agent [agent]` — insert another workspace agent's `paseo agent id: <id>` into the current prompt
+- `/agent [agent]` — insert another workspace agent's `paseo agent id: <id> ` into the current prompt
 
 Options come from what the agent's provider reports; nothing is hardcoded. Without an argument,
 a command opens a menu right away, anchored above the composer on desktop and as a sheet on
@@ -21,8 +21,9 @@ alias: an exact match wins, then a unique prefix, then a unique substring (model
 substring stage). Ambiguous input lists the candidates. `/rename` without a flag renames the
 current tab; `-t` and `--tab` do the same, and `-w` or `--workspace` renames the workspace.
 `/resend` resends the latest prompt as text, appending extra text after one newline.
-`/agent` lists other visible, unarchived agents in the same workspace; selecting one inserts its
-paseo agent id without sending the prompt. Pass an agent title or ID to skip the picker.
+`/agent` lists other visible, unarchived agents in the same workspace, including closed agents
+that have not been opened on this client. Selecting one inserts its paseo agent id without sending
+the prompt. Pass an agent title or ID to skip the picker.
 
 Turn individual commands on or off in **Settings → Plugins → commands → Settings**. A disabled command disappears
 from slash autocomplete, so the provider's own command of the same name (if any) takes over.

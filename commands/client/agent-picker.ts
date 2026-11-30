@@ -6,7 +6,7 @@ export async function loadAgentOptions(
 ): Promise<AgentDirectoryOption[]> {
   const agents = new Map<string, AgentDirectoryOption>();
   let page = await paseo.agents.list({
-    filter: { includeArchived: false },
+    filter: { includeArchived: true },
     page: { limit: 200 },
   });
   for (let pages = 0; ; pages++) {
@@ -16,7 +16,7 @@ export async function loadAgentOptions(
       throw new Error("The agent directory pagination is incomplete.");
     }
     page = await paseo.agents.list({
-      filter: { includeArchived: false },
+      filter: { includeArchived: true },
       page: { limit: 200, cursor: page.pageInfo.nextCursor },
     });
   }
