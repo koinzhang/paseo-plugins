@@ -5,6 +5,7 @@ import {
   Animated,
   Easing,
   Pressable,
+  ScrollView,
   Text,
   View,
   type StyleProp,
@@ -19,6 +20,8 @@ import {
   RADIUS,
   TEXT,
   iconButton,
+  popoverContent,
+  popoverFrame,
   sectionTitle,
   titleGap,
   tooltipSurface,
@@ -278,9 +281,26 @@ export function MetricStepper({
   );
 }
 
+/** The host owns anchoring; our body owns insets and bounded vertical scrolling. */
+export function ComposerPopoverBody({
+  compact,
+  gap = titleGap(true),
+  children,
+}: {
+  compact: boolean;
+  gap?: number;
+  children: ReactNode;
+}): ReactNode {
+  return (
+    <ScrollView style={popoverFrame(compact)} contentContainerStyle={{ ...popoverContent, gap }}>
+      {children}
+    </ScrollView>
+  );
+}
+
 /** Trailing count in list rows. */
 export function CountText({ value, color }: { value: number | string; color: string }): ReactNode {
-  return <Text style={{ ...TEXT.count, color, minWidth: 24, textAlign: "right" }}>{value}</Text>;
+  return <Text style={{ ...TEXT.count, color, minWidth: 24, flexShrink: 0, textAlign: "right" }}>{value}</Text>;
 }
 
 export type ChartTooltipRow = { label: string; value: string; color?: string };

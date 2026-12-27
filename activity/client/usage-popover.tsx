@@ -14,6 +14,7 @@ import { FormattedTime } from "./formatted-time.tsx";
 import { useUsagePillData } from "./usage-query.tsx";
 import { useMessages } from "./use-app-language.ts";
 import {
+  ComposerPopoverBody,
   CountText,
   ErrorState,
   IconButton,
@@ -27,9 +28,7 @@ import {
   RADIUS,
   ROW_PADDING,
   TEXT,
-  popoverFrame,
   sectionTitle,
-  titleGap,
 } from "./design-tokens.ts";
 
 
@@ -41,13 +40,17 @@ export type UsagePopoverProps = PluginButtonContentProps & {
 };
 
 /**
- * Composer-pill popover body. Host owns anchoring / sheet chrome / outer scroll;
- * render content only.
+ * Composer-pill popover body. Host owns anchoring and sheet chrome;
+ * keep content within its bounded canvas and scroll when necessary.
  */
 export function UsagePopover(props: UsagePopoverProps) {
   const m = useMessages();
   if (props.context !== "agent") {
-    return <InlineEmpty text={m.common.agentOnly} color={props.theme.colors.foregroundMuted} />;
+    return (
+      <ComposerPopoverBody compact={props.layout.compact}>
+        <InlineEmpty text={m.common.agentOnly} color={props.theme.colors.foregroundMuted} />
+      </ComposerPopoverBody>
+    );
   }
   return <UsagePopoverAgent {...props} context="agent" />;
 }
@@ -101,10 +104,6 @@ function UsagePopoverAgent(
 
   const styles = useMemo(
     () => ({
-      root: {
-        gap: titleGap(true),
-        ...popoverFrame(compact),
-      },
       list: {
         gap: 2,
       },
@@ -161,7 +160,7 @@ function UsagePopoverAgent(
         borderRadius: RADIUS.block,
       },
     }),
-    [theme, compact],
+    [theme],
   );
 
   const loading = !usage.data && usage.isLoading;
@@ -174,7 +173,7 @@ function UsagePopoverAgent(
 
   if (skillDetail) {
     return (
-      <View style={styles.root}>
+      <ComposerPopoverBody compact={compact}>
         <View style={styles.detailHeader}>
           <Pressable
             accessibilityRole="button"
@@ -209,12 +208,12 @@ function UsagePopoverAgent(
             {skillFile.data.body}
           </Text>
         ) : null}
-      </View>
+      </ComposerPopoverBody>
     );
   }
 
   return (
-    <View style={styles.root}>
+    <ComposerPopoverBody compact={compact}>
       {tab && (skillItems.length > 0 || mcpItems.length > 0) ? (
         <SectionHeader title={tab === "skills" ? m.common.skills : m.common.mcp} colors={theme.colors} compact>
           {showToggle ? (
@@ -304,6 +303,6 @@ function UsagePopoverAgent(
           ))}
         </View>
       ) : null}
-    </View>
+    </ComposerPopoverBody>
   );
 }
