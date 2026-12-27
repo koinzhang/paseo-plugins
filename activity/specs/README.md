@@ -117,6 +117,7 @@
 | [088-web-running-ring-animation](./088-web-running-ring-animation/) | 已实现 | 修复 084 引入的 Web 原生驱动停转；Web 恢复 JS 驱动，iOS / Android 保留原生驱动 |
 | [089-composer-pill-settings](./089-composer-pill-settings/) | 已实现 | Activity 设置页：用量 pill / 需要关注 pill 可独立隐藏，host settings 持久化并即时生效 |
 | [090-skill-read-attribution](./090-skill-read-attribution/) | 已实现，真实库 / RPC / reload 验证通过 | 直接 Skill 读取归因、多 Skill 调用、Pi canonical 嵌套与保守 low、历史数据迁移 |
+| [091-composer-popover-layout](./091-composer-popover-layout/) | 已实现，待真机验收 | Host-bounded composer popover layout |
 ## 约定
 
 每个编号目录通常含：

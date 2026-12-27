@@ -3,7 +3,7 @@ import {
   useAgent,
 } from "@getpaseo/plugin/client";
 import { useEffect, useMemo, type ReactNode } from "react";
-import { View, type TextStyle, type ViewStyle } from "react-native";
+import type { TextStyle, ViewStyle } from "react-native";
 import {
   filterAttentionAgents,
   type AttentionAgentItem,
@@ -12,9 +12,9 @@ import { openAttentionAgent } from "./open-agent.ts";
 import { useLatestUserMessagePreview } from "./use-latest-user-message.ts";
 import { useAttentionStatuses } from "./attention-status-store.ts";
 import { AgentRow, type AgentRowStyles } from "./workspace/agent-row.tsx";
-import { CONTROL, ICON_SIZE, ROW_PADDING, TEXT, pillRadius, popoverFrame } from "./design-tokens.ts";
+import { CONTROL, ICON_SIZE, ROW_PADDING, TEXT, pillRadius } from "./design-tokens.ts";
 import { useMessages } from "./use-app-language.ts";
-import { InlineEmpty } from "./ui.tsx";
+import { ComposerPopoverBody, InlineEmpty } from "./ui.tsx";
 
 function AttentionRow({
   item,
@@ -61,7 +61,11 @@ function AttentionRow({
 export function AttentionPopover(props: PluginButtonContentProps) {
   const m = useMessages();
   if (props.context !== "agent") {
-    return <InlineEmpty text={m.attention.agentOnly} color={props.theme.colors.foregroundMuted} />;
+    return (
+      <ComposerPopoverBody compact={props.layout.compact}>
+        <InlineEmpty text={m.attention.agentOnly} color={props.theme.colors.foregroundMuted} />
+      </ComposerPopoverBody>
+    );
   }
   return <AttentionPopoverAgent {...props} context="agent" />;
 }
@@ -128,18 +132,22 @@ function AttentionPopoverAgent(
 
   if (!statuses) {
     return (
-      <InlineEmpty text={m.common.loading} color={theme.colors.foregroundMuted} />
+      <ComposerPopoverBody compact={layout.compact}>
+        <InlineEmpty text={m.common.loading} color={theme.colors.foregroundMuted} />
+      </ComposerPopoverBody>
     );
   }
 
   if (items.length === 0) {
     return (
-      <InlineEmpty text={m.attention.empty} color={theme.colors.foregroundMuted} />
+      <ComposerPopoverBody compact={layout.compact}>
+        <InlineEmpty text={m.attention.empty} color={theme.colors.foregroundMuted} />
+      </ComposerPopoverBody>
     );
   }
 
   return (
-    <View style={{ gap: 2, ...popoverFrame(layout.compact) }}>
+    <ComposerPopoverBody compact={layout.compact} gap={2}>
       {items.map((item) => (
         <AttentionRow
           key={item.agentId}
@@ -152,6 +160,6 @@ function AttentionPopoverAgent(
           }}
         />
       ))}
-    </View>
+    </ComposerPopoverBody>
   );
 }
